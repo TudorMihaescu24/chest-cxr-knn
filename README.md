@@ -13,7 +13,17 @@ A C++/OpenCV classifier that sorts chest X-rays into normal and abnormal (COVID-
 5. Uniform LBP over the masked region: the 58 patterns with at most two bit transitions get their own bin, and everything else shares bin 59. The histogram is normalized.
 6. KNN with K = 7 and chi-square distance between histograms.
 
-The `plots/` folder shows the image after every step (`original_image.png`, `median_filter_image.png`, `clache_image.png`, `otsu_image.png`, `opening_image.png`, `bitwise_and_image.png`) and the test confusion matrix.
+Each step on one image:
+
+| Original | Median filter | CLAHE |
+|---|---|---|
+| ![](plots/original_image.png) | ![](plots/median_filter_image.png) | ![](plots/clache_image.png) |
+| Otsu | Opening | AND with dataset mask |
+| ![](plots/otsu_image.png) | ![](plots/opening_image.png) | ![](plots/bitwise_and_image.png) |
+
+Confusion matrix on the test set:
+
+<img src="plots/confusion_matrix.png" width="420" alt="Confusion matrix">
 
 ## Data
 
